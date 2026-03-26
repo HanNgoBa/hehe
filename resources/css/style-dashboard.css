@@ -1,0 +1,202 @@
+/* --- Global Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* --- Custom Scrollbar (.custom-scrollbar) --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 20px;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: #94a3b8;
+}
+
+/* --- Editor: Range Slider Styling --- */
+input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    background: #3659e2;
+    cursor: pointer;
+    margin-top: -8px;
+    box-shadow: 0 2px 6px rgba(54, 89, 226, 0.4);
+    border: 2px solid white;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: #e5e7eb;
+    border-radius: 2px;
+}
+
+input[type=range]:focus {
+    outline: none;
+}
+
+/* --- Editor: Map pattern background for preview --- */
+.map-bg {
+    background-color: #f0f2f5;
+    background-image:
+        linear-gradient(#e2e4e9 2px, transparent 2px),
+        linear-gradient(90deg, #e2e4e9 2px, transparent 2px);
+    background-size: 40px 40px;
+}
+
+/* --- Dashboard: Status Indicator Pulse --- */
+@keyframes pulse-soft {
+    0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+.status-active .pulse-dot {
+    animation: pulse-soft 2s infinite;
+}
+
+/* --- Dashboard: Smooth transitions for interactive elements --- */
+.locator-row {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.locator-row:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.locator-row .edit-btn {
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.2s ease;
+}
+
+.locator-row:hover .edit-btn {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Data Manager: Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* --- Data Manager: Status dots --- */
+.status-dot {
+    position: relative;
+}
+
+.status-dot::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: 0.3;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* --- Data Manager: Checked row background --- */
+.row-checked {
+    background-color: rgba(54, 89, 226, 0.04) !important;
+}
+
+/* --- Deploy Page: Syntax highlighting simple simulation --- */
+.token-tag {
+    color: #ff5572;
+}
+
+.token-attr {
+    color: #a5b3ce;
+}
+
+.token-string {
+    color: #38bdf8;
+}
+
+.token-content {
+    color: #e2e8f0;
+}
+
+/* --- Deploy Page: Custom scrollbar for code block --- */
+.code-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.code-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}

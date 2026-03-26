@@ -1,0 +1,28 @@
+stages:
+  - deploy
+
+deploy_production:
+  stage: deploy
+  image: alpine:latest
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      when: always
+  before_script:
+    - apk update && apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $SERVER_IP >> ~/.ssh/known_hosts
+  script:
+    - ssh $SERVER_USER@$SERVER_IP "
+        cd $SERVER_PATH &&
+        git pull origin main &&
+        composer install --no-dev --optimize-autoloader &&
+        npm install &&
+        npm run build &&
+        php artisan migrate --force &&
+        php artisan optimize:clear &&
+        php artisan optimize &&
+        php artisan queue:restart
+        "
